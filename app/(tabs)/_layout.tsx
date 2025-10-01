@@ -1,35 +1,33 @@
+import { PillTabBar } from '@/components/PillTabBar';
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Text, View } from 'react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
+export default function TabsLayout() {
+return (
+   <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          position: "absolute",
+          backgroundColor: "transparent",
+          borderTopWidth: 0,
+          elevation: 0,
+          height: 0, // hide default bar
+        },
+      }}
+      tabBar={(props) => <PillTabBar {...props} />}
+    >
+<Tabs.Screen name="index" options={{ tabBarIcon: ({ focused }) => <Icon label="🐾" focused={focused} /> }} />
+<Tabs.Screen name="chats" options={{ tabBarIcon: ({ focused }) => <Icon label="💬" focused={focused} /> }} />
+<Tabs.Screen name="profile" options={{ tabBarIcon: ({ focused }) => <Icon label="👤" focused={focused} /> }} />
+</Tabs>
+);
 }
+
+const Icon = ({ label, focused }: { label: string; focused: boolean }) => (
+<View style={{ backgroundColor: focused ? '#ffd6ea' : '#ffffff', paddingVertical: 8 }}>
+<Text style={{ fontSize: 18 }}>{label}</Text>
+</View>
+);
